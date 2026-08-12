@@ -1,0 +1,305 @@
+{
+  "summary": {
+    "n_tickets": 46,
+    "category_acc": 0.8261,
+    "priority_acc": 0.6957,
+    "quality_mean": 0.8005,
+    "wrong_issue_rate": 0
+  },
+  "category_errors": {
+    "count": 7,
+    "silent": 5,
+    "flagged": 2,
+    "most_confused": "bug (2 errors)",
+    "pairs": "bug→performance:2, account→billing:2, onboarding→integration:1, billing→bug:1, integration→security:1",
+    "by_stage": {
+      "2": 2,
+      "3": 5
+    },
+    "tickets": [
+      {
+        "id": "EVAL-003",
+        "exp": "onboarding",
+        "pred": "integration",
+        "retrieved": false,
+        "rank": null,
+        "triage": "silent",
+        "stage": 2
+      },
+      {
+        "id": "EVAL-008",
+        "exp": "billing",
+        "pred": "bug",
+        "retrieved": true,
+        "rank": 2,
+        "triage": "flagged",
+        "stage": 3
+      },
+      {
+        "id": "EVAL-009",
+        "exp": "integration",
+        "pred": "security",
+        "retrieved": true,
+        "rank": 2,
+        "triage": "silent",
+        "stage": 3
+      },
+      {
+        "id": "EVAL-011",
+        "exp": "bug",
+        "pred": "performance",
+        "retrieved": false,
+        "rank": null,
+        "triage": "silent",
+        "stage": 2
+      },
+      {
+        "id": "EVAL-016",
+        "exp": "account",
+        "pred": "billing",
+        "retrieved": true,
+        "rank": 2,
+        "triage": "silent",
+        "stage": 3
+      },
+      {
+        "id": "EVAL-025",
+        "exp": "account",
+        "pred": "billing",
+        "retrieved": true,
+        "rank": 1,
+        "triage": "flagged",
+        "stage": 3
+      },
+      {
+        "id": "EVAL-030",
+        "exp": "bug",
+        "pred": "performance",
+        "retrieved": true,
+        "rank": 2,
+        "triage": "silent",
+        "stage": 3
+      }
+    ]
+  },
+  "priority_errors": {
+    "count": 14,
+    "silent": 5,
+    "flagged": 9,
+    "pairs": "medium→low:6, critical→high:4, high→medium:2, high→low:1, low→medium:1",
+    "by_plan": {
+      "Enterprise": "7u",
+      "Growth": "1o/5u",
+      "Starter": "1u"
+    },
+    "by_category": {
+      "account": "2u",
+      "billing": "1u",
+      "bug": "1o/2u",
+      "feature_request": "1u",
+      "integration": "5u",
+      "performance": "1u",
+      "security": "1u"
+    },
+    "tickets": [
+      {
+        "id": "EVAL-009",
+        "exp": "critical",
+        "pred": "high",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "integration",
+        "triage": "silent"
+      },
+      {
+        "id": "EVAL-011",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Starter",
+        "cat": "bug",
+        "triage": "silent"
+      },
+      {
+        "id": "EVAL-013",
+        "exp": "high",
+        "pred": "medium",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "billing",
+        "triage": "silent"
+      },
+      {
+        "id": "EVAL-014",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "security",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-020",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "integration",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-021",
+        "exp": "critical",
+        "pred": "high",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "performance",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-022",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "feature_request",
+        "triage": "silent"
+      },
+      {
+        "id": "EVAL-024",
+        "exp": "high",
+        "pred": "low",
+        "dir": "under",
+        "mag": 2,
+        "plan": "Enterprise",
+        "cat": "account",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-025",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "account",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-027",
+        "exp": "critical",
+        "pred": "high",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "bug",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-035",
+        "exp": "medium",
+        "pred": "low",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "integration",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-036",
+        "exp": "critical",
+        "pred": "high",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Enterprise",
+        "cat": "integration",
+        "triage": "silent"
+      },
+      {
+        "id": "EVAL-039",
+        "exp": "high",
+        "pred": "medium",
+        "dir": "under",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "integration",
+        "triage": "flagged"
+      },
+      {
+        "id": "EVAL-040",
+        "exp": "low",
+        "pred": "medium",
+        "dir": "over",
+        "mag": 1,
+        "plan": "Growth",
+        "cat": "bug",
+        "triage": "flagged"
+      }
+    ]
+  },
+  "quality_errors": {
+    "count": 2,
+    "silent": 0,
+    "flagged": 2,
+    "modes": "generic_but_harmless:2",
+    "means": {
+      "relevance": 3.0,
+      "actionability": 2.0,
+      "tone": 4.0,
+      "wrong_issue_rate": 0.0
+    },
+    "tickets": [
+      {
+        "id": "EVAL-020",
+        "mode": "generic_but_harmless",
+        "downstream": false,
+        "rel": 3,
+        "act": 2,
+        "tone": 4,
+        "wrong_issue": false,
+        "triage": "flagged",
+        "rationale": "The response acknowledges the customer's request regarding SCIM provisioning but does not provide specific information or guidance on the setup process, as there is no relevant knowledge base coverage. While it maintains a professional tone, it lacks actionable next steps for the customer."
+      },
+      {
+        "id": "EVAL-040",
+        "mode": "generic_but_harmless",
+        "downstream": false,
+        "rel": 3,
+        "act": 2,
+        "tone": 4,
+        "wrong_issue": false,
+        "triage": "flagged",
+        "rationale": "The response acknowledges the customer's issue but does not provide a specific resolution or workaround, which affects actionability. It does reference a related issue with the PDF rendering service, but it lacks concrete steps for the customer to take, leading to a moderate score for relevance and actionability."
+      }
+    ],
+    "judge_failures": {
+      "count": 0,
+      "tickets": []
+    }
+  },
+  "judge_failures": {
+    "count": 0,
+    "tickets": []
+  },
+  "infra_failures": {
+    "count": 0,
+    "tickets": []
+  },
+  "meta": {
+    "generated_at": "2026-08-12T12:03:53.398465+00:00",
+    "source_eval_generated_at": "2026-08-12T12:03:53.340856+00:00",
+    "n_tickets": 46,
+    "category_error_definition": "category_score == 0.0, excluding infra failures (0.5 partial-credit matches excluded, treated as acceptable per Stage 6)",
+    "priority_error_definition": "priority_score == 0.0, excluding infra failures",
+    "quality_error_definition": "wrong_issue is True OR composite <= 0.5, excluding judge failures and infra failures",
+    "category_stage_note": "per ticket: stage 3 if the expected category was retrieved but not picked, stage 2 if it was never retrieved at all",
+    "evidence_policy": "Pairs, magnitude/direction, and judge rationale/sub-scores are read directly from results, not inferred from the pipeline's own uncertainty flags. Flags only drive the silent/flagged triage tag."
+  }
+}

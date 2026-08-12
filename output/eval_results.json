@@ -1,0 +1,1161 @@
+{
+  "aggregate": {
+    "category_accuracy": {
+      "exact": 0.8261,
+      "with_partial_credit": 0.837
+    },
+    "priority_accuracy": 0.6957,
+    "response_quality": {
+      "mean_composite": 0.8005,
+      "mean_relevance": 4.1087,
+      "mean_actionability": 3.913,
+      "mean_tone": 4.8696,
+      "wrong_issue_rate": 0,
+      "judge_failures": 0
+    }
+  },
+  "by_category": {
+    "account": {
+      "n": 6,
+      "exact_match_rate": 0.6667,
+      "category_score_mean": 0.6667,
+      "quality_composite_mean": 0.9333,
+      "confusion": {
+        "billing": 2,
+        "account": 4
+      }
+    },
+    "billing": {
+      "n": 4,
+      "exact_match_rate": 0.75,
+      "category_score_mean": 0.75,
+      "quality_composite_mean": 0.8938,
+      "confusion": {
+        "bug": 1,
+        "billing": 3
+      }
+    },
+    "bug": {
+      "n": 11,
+      "exact_match_rate": 0.7273,
+      "category_score_mean": 0.7727,
+      "quality_composite_mean": 0.7659,
+      "confusion": {
+        "performance": 2,
+        "bug": 8,
+        "integration": 1
+      }
+    },
+    "feature_request": {
+      "n": 5,
+      "exact_match_rate": 1,
+      "category_score_mean": 1.0,
+      "quality_composite_mean": 0.72,
+      "confusion": {
+        "feature_request": 5
+      }
+    },
+    "integration": {
+      "n": 8,
+      "exact_match_rate": 0.875,
+      "category_score_mean": 0.875,
+      "quality_composite_mean": 0.7094,
+      "confusion": {
+        "integration": 7,
+        "security": 1
+      }
+    },
+    "onboarding": {
+      "n": 5,
+      "exact_match_rate": 0.8,
+      "category_score_mean": 0.8,
+      "quality_composite_mean": 0.905,
+      "confusion": {
+        "onboarding": 4,
+        "integration": 1
+      }
+    },
+    "performance": {
+      "n": 4,
+      "exact_match_rate": 1,
+      "category_score_mean": 1.0,
+      "quality_composite_mean": 0.7688,
+      "confusion": {
+        "performance": 4
+      }
+    },
+    "security": {
+      "n": 3,
+      "exact_match_rate": 1,
+      "category_score_mean": 1.0,
+      "quality_composite_mean": 0.7833,
+      "confusion": {
+        "security": 3
+      }
+    }
+  },
+  "by_priority": {
+    "low": {
+      "n": 14,
+      "exact_match_rate": 0.9286,
+      "confusion": {
+        "low": 13,
+        "medium": 1
+      }
+    },
+    "medium": {
+      "n": 14,
+      "exact_match_rate": 0.5714,
+      "confusion": {
+        "medium": 8,
+        "low": 6
+      }
+    },
+    "high": {
+      "n": 14,
+      "exact_match_rate": 0.7857,
+      "confusion": {
+        "high": 11,
+        "medium": 2,
+        "low": 1
+      }
+    },
+    "critical": {
+      "n": 4,
+      "exact_match_rate": 0,
+      "confusion": {
+        "high": 4
+      }
+    }
+  },
+  "meta": {
+    "generated_at": "2026-08-12T12:03:53.340856+00:00",
+    "n_tickets": 46,
+    "classification_model": "gpt-4o",
+    "judge_model": "gpt-4o-mini",
+    "category_partial_credit": {
+      "score": 0.5,
+      "source": "postprocess.select_correction_pairs (TF-IDF vocabulary closeness)",
+      "active_pairs": [
+        [
+          "account",
+          "onboarding"
+        ],
+        [
+          "account",
+          "security"
+        ],
+        [
+          "bug",
+          "integration"
+        ]
+      ]
+    },
+    "validation_stats": {
+      "total": 46,
+      "valid": 46,
+      "invalid": 0,
+      "failure_rate": 0.0,
+      "by_type": {
+        "llm_api_error": 0,
+        "llm_parse_error": 0,
+        "schema_violation": 0
+      }
+    },
+    "postprocess_stats": {
+      "total": 46,
+      "corrected": 0,
+      "active_pairs": [
+        [
+          "account",
+          "security"
+        ],
+        [
+          "bug",
+          "integration"
+        ],
+        [
+          "account",
+          "onboarding"
+        ]
+      ],
+      "by_rule": {}
+    }
+  },
+  "tickets": [
+    {
+      "ticket_id": "EVAL-001",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out and providing details about the issue with importing your CSV file. It seems like there might be a problem with special characters or encoding, especially since you're using Hebrew in some fields. We have previously updated our export service to handle UTF-8 encoding and special characters, which might be related to your issue. I recommend ensuring your CSV is saved with UTF-8 encoding. If the problem persists, please let us know, and we'll investigate further to resolve this as quickly as possible.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it addresses the customer's issue with CSV import and mentions encoding, which aligns with the knowledge base precedent about special characters. It provides actionable advice to ensure the CSV is saved with UTF-8 encoding and offers further assistance if the problem continues, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-001",
+        "composite": 0.8
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-002",
+      "expected_category": "onboarding",
+      "predicted_category": "onboarding",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Welcome to Relay! To set up your interns with the appropriate access, you can use our permission hierarchy to ensure they have the right level of access without the ability to delete anything. Assign them the 'Member' role, create a 'Standard User' permission group that allows create/edit but not delete, and manage their project visibility through team settings. You can find detailed instructions in our permission setup guide (KB-1055). Regarding your plan, the Growth plan should suffice unless you exceed your current seat limit. If you have further questions, feel free to reach out!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request for setting up interns with specific permissions and provides actionable steps based on the knowledge base. It maintains a professional and welcoming tone while offering clear guidance on roles and permissions.",
+        "ticket_id": "EVAL-002",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-003",
+      "expected_category": "onboarding",
+      "predicted_category": "integration",
+      "category_score": 0.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "You can find the API rate limit details in our API documentation at docs.relay.io/api. This includes information on requests per minute, per hour, and any burst limits. If you have further questions or need assistance with your integration, feel free to reach out to our developer Slack community. We're here to help!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request for API rate limit documentation by providing the correct link and mentioning the specific details they are looking for. It also encourages further engagement through the developer Slack community, making it actionable and maintaining a professional tone.",
+        "ticket_id": "EVAL-003",
+        "composite": 0.925
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-004",
+      "expected_category": "onboarding",
+      "predicted_category": "onboarding",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out about migrating from Trello to Relay. While we don't have a specific tool for Trello, I recommend checking out our migration guide (KB-1015) which outlines several options. For your volume, using the CSV import method or our API-based migration might be suitable, as they allow for custom field mapping and preserving data fidelity. If you need further assistance, we can arrange a migration assistance session to help you through the process.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the customer's request for migration options but lacks specific relevance to Trello, as there is no direct mention of Trello in the knowledge base. However, it provides actionable steps and maintains a professional tone.",
+        "ticket_id": "EVAL-004",
+        "composite": 0.675
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-005",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "It sounds like the webhook for task status changes is not consistently triggering, which can impact your automation pipeline. A similar issue was resolved by ensuring the webhook subscription was active and using our authenticated webhook option, which doesn't expire. Please verify if your webhook subscription might have expired and consider switching to the authenticated option. Additionally, since our webhooks are currently fire-and-forget, you might want to use our event polling API endpoint (GET /v2/events?since=timestamp) as a fallback to catch any missed events. Let us know if you need further assistance with this.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the customer's issue with webhook triggering by suggesting verification of the subscription and switching to an authenticated option, which is relevant to the problem. It also provides actionable steps and maintains a professional tone, though it could have been slightly more concise.",
+        "ticket_id": "EVAL-005",
+        "composite": 0.8
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-006",
+      "expected_category": "performance",
+      "predicted_category": "performance",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear about the performance issues you're experiencing with your Relay instance. Given the size of your workspace and the symptoms described, it seems similar to a past issue where database query bottlenecks and lack of caching were the culprits. We will investigate whether adding indexes to optimize your custom field filters and enabling CDN caching for static assets can help improve your page load times. I will escalate this to our technical team for a deeper analysis and will keep you updated on the progress.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's reported performance issues by referencing relevant past resolutions and suggesting specific actions like adding indexes and enabling CDN caching. It also offers to escalate the issue for further analysis, providing clear next steps while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-006",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-007",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "Thank you for bringing this to our attention. It seems like the Slack integration is not attributing actions to the correct user, which can indeed affect the clarity of your notifications. While we don't have a specific precedent for this exact issue, we will investigate further to identify the cause. In the meantime, please ensure that your integration settings are correctly configured, as past issues have sometimes been resolved by updating configuration details. We appreciate your patience and will update you as soon as we have more information.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue and suggests checking integration settings, which is a reasonable action, but it lacks specific guidance tailored to the problem of user attribution in Slack notifications. The tone is professional and empathetic, making it appropriate for a first response.",
+        "ticket_id": "EVAL-007",
+        "composite": 0.6
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-008",
+      "expected_category": "billing",
+      "predicted_category": "bug",
+      "category_score": 0.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear you're experiencing issues accessing the billing page. It seems like there might be a bug causing the page to display blank. While we don't have a specific precedent for this exact issue, we are aware of similar rendering problems that have occurred in the past. Our team will investigate this promptly to restore access. In the meantime, if you need immediate access to your invoice, please let us know, and we can provide it directly.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it acknowledges the customer's issue with the billing page and relates it to similar past rendering problems, though it lacks specific troubleshooting steps. It provides actionable next steps by offering to send the invoice directly, and the tone is professional and empathetic.",
+        "ticket_id": "EVAL-008",
+        "composite": 0.8
+      },
+      "flags": [
+        "ungrounded_terms",
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-009",
+      "expected_category": "integration",
+      "predicted_category": "security",
+      "category_score": 0.0,
+      "expected_priority": "critical",
+      "predicted_priority": "high",
+      "priority_score": 0.0,
+      "response": "I'm sorry to hear about the SSO login issues affecting your users. Based on similar past cases, this could be related to a session handling conflict or a race condition during SAML assertion validation. We recommend checking your SSO configuration for any recent changes, especially around session cookies or certificate updates. Our team is investigating this with priority, and we'll keep you updated on the progress. Thank you for your patience.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the customer's issue by referencing potential causes from past cases, but it lacks specific actionable steps for the customer to take immediately. The tone is professional and empathetic, but the response could be more concise and focused on immediate next steps.",
+        "ticket_id": "EVAL-009",
+        "composite": 0.6
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-010",
+      "expected_category": "performance",
+      "predicted_category": "performance",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear about the lag issues your team is experiencing during peak hours. This could be related to a capacity issue, similar to a past case where a database query bottleneck was identified. We will investigate your workspace's performance to determine if a similar optimization is needed. In the meantime, please let us know if there are any specific actions or pages that seem to trigger the lag more than others.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it acknowledges the lag issue during peak hours and relates it to a past case of database query bottlenecks, which is a plausible connection. It provides a next step by indicating that the team will investigate the workspace's performance, but it could be more actionable by suggesting specific troubleshooting steps or a timeframe for follow-up.",
+        "ticket_id": "EVAL-010",
+        "composite": 0.725
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-011",
+      "expected_category": "bug",
+      "predicted_category": "performance",
+      "category_score": 0.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out about the task automation notifications. It sounds like there might be some configuration adjustments needed. You can customize automated reminders in Settings > Notifications > Due Date Reminders, where you can specify when notifications should be sent, such as only when tasks become overdue. If the automation builder is confusing, I recommend reviewing the settings to ensure they align with your expectations. If you continue to experience issues, please let us know, and we can assist further.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it addresses the customer's concern about notification settings and provides specific instructions on how to customize them. It also offers actionable next steps and maintains a professional and empathetic tone throughout.",
+        "ticket_id": "EVAL-011",
+        "composite": 0.8
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-012",
+      "expected_category": "security",
+      "predicted_category": "security",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out with your concern. To ensure that the former employee's sessions are terminated, I recommend generating a User Access Report from the Admin section, which will provide details on user roles, permission groups, and last login dates. This report can be exported as a CSV or PDF for your audit needs. If you require further assistance or specific documentation, please let us know, and we can provide additional support.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's concern about terminating sessions and auditing access by recommending the generation of a User Access Report, which is supported by the knowledge base. It maintains a professional and empathetic tone while providing clear next steps for the customer.",
+        "ticket_id": "EVAL-012",
+        "composite": 1.0
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-013",
+      "expected_category": "billing",
+      "predicted_category": "billing",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "medium",
+      "priority_score": 0.0,
+      "response": "Thank you for bringing this to our attention. It appears there may have been a duplicate charge on your account for February. We will investigate this with our payment processor to confirm the issue and process a refund for the duplicate charge. Please allow us some time to resolve this, and we will update you as soon as possible. We apologize for any inconvenience this may have caused.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue of duplicate charges by acknowledging the problem and stating that an investigation will be conducted with the payment processor. It provides a clear next step regarding the refund process, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-013",
+        "composite": 0.925
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-014",
+      "expected_category": "security",
+      "predicted_category": "security",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out regarding your security requirements. While we understand the importance of enforcing MFA for your workspace, we currently don't have specific knowledge base coverage on this feature. We recommend checking your admin settings for any available options related to MFA enforcement. If you need further assistance, please let us know, and we can explore this together.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's request for MFA enforcement but lacks specific guidance due to the absence of relevant knowledge base coverage. It provides a general suggestion to check admin settings, which is somewhat actionable, but it could be more direct in offering next steps.",
+        "ticket_id": "EVAL-014",
+        "composite": 0.55
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-015",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear that your dashboard widgets are showing error messages. This seems to be a significant issue affecting your team's daily operations. While we investigate the root cause, please ensure your application is updated to the latest version, as past issues have been resolved with updates. We'll prioritize this and keep you updated on our progress.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue and suggests updating the application, which is a reasonable action, but it lacks specific details about the known bug affecting the dashboard. The tone is professional and empathetic, but the response could be more concise.",
+        "ticket_id": "EVAL-015",
+        "composite": 0.55
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-016",
+      "expected_category": "account",
+      "predicted_category": "billing",
+      "category_score": 0.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out and your interest in Relay's enterprise solutions. For companies of your size, we offer an Enterprise plan that includes features like a 99.95% SLA, dedicated customer success manager, and priority support. Pricing starts at $38 per seat per month for 500+ seats. I'll connect you with our sales team for a detailed discussion on pricing and implementation timelines. We also provide support for data migration to ensure a smooth transition. Please let us know if you have any other questions!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's inquiry about enterprise features, pricing, and implementation timeline, providing accurate information from the knowledge base. It also offers a clear next step by connecting the customer with the sales team and reassures them about data migration support.",
+        "ticket_id": "EVAL-016",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-017",
+      "expected_category": "feature_request",
+      "predicted_category": "feature_request",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for your feedback on how priorities should affect task sorting. Currently, our system does not automatically adjust the sort order based on priority levels. I understand how this feature could enhance your workflow, and I've noted it as a feature request for our product team to consider in future updates. If you have any other suggestions or questions, feel free to let us know!",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the customer's concern about priority sorting but does not clarify whether the lack of sorting is a bug or intended behavior, which affects relevance. It provides a clear next step by noting the feedback as a feature request, maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-017",
+        "composite": 0.6
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-018",
+      "expected_category": "feature_request",
+      "predicted_category": "feature_request",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for your suggestion about color-coding task labels. We understand how this feature could enhance the usability of the board view by making it easier to distinguish between different categories at a glance. While this feature isn't currently available, I've noted your request for our product team to consider in future updates. We appreciate your feedback and are always looking for ways to improve the user experience.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's request for color-coding task labels and expresses understanding of its importance, but it does not provide any actionable next steps or alternatives, which limits its effectiveness. The tone is professional and empathetic, making it a strong initial response despite the lack of immediate actionability.",
+        "ticket_id": "EVAL-018",
+        "composite": 0.6
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-019",
+      "expected_category": "billing",
+      "predicted_category": "billing",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "Thank you for bringing this to our attention. It seems there might be an issue with updating the billing email address in our system. Please check the Admin > Billing > Company Details section to ensure the new email is correctly listed. I will also escalate this internally to ensure your invoices are sent to finance@quartz-data.com moving forward. In the meantime, I will arrange for the last 3 invoices to be resent to the correct email address.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue of invoices being sent to the wrong email by confirming the need to check the billing email in the system and offering to resend the last three invoices. It maintains a professional and empathetic tone while providing clear next steps.",
+        "ticket_id": "EVAL-019",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-020",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out about setting up SCIM provisioning with Okta. Currently, our knowledge base does not have specific information on SCIM support or setup. We appreciate your interest in this feature and will pass your request to our product team for consideration. If there are any updates or additional information, we will be sure to let you know. Please feel free to reach out if you have any other questions or need further assistance.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 2,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's request regarding SCIM provisioning but does not provide specific information or guidance on the setup process, as there is no relevant knowledge base coverage. While it maintains a professional tone, it lacks actionable next steps for the customer.",
+        "ticket_id": "EVAL-020",
+        "composite": 0.475
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-021",
+      "expected_category": "performance",
+      "predicted_category": "performance",
+      "category_score": 1.0,
+      "expected_priority": "critical",
+      "predicted_priority": "high",
+      "priority_score": 0.0,
+      "response": "I'm sorry to hear you're experiencing timeouts when accessing your large project. This seems similar to past issues where performance was impacted by large datasets. We will investigate the database query handling for your project to identify any inefficiencies. In the meantime, please ensure that any custom fields or filters are optimized, as unindexed fields can contribute to delays. We'll prioritize this issue given its importance to your Q2 planning.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue and relates it to past performance problems, but it fabricates a specific action regarding optimizing custom fields without direct support from the knowledge base. While it provides a plan to investigate and prioritizes the issue, the advice lacks concrete steps directly applicable to the customer's situation.",
+        "ticket_id": "EVAL-021",
+        "composite": 0.55
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-022",
+      "expected_category": "feature_request",
+      "predicted_category": "feature_request",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for sharing your need for task dependencies in project planning. This is a valuable feature request, and I've logged it for our product team to consider. While we don't have this functionality natively at the moment, you might find our third-party Gantt integration, ChartGantt, useful as it can help visualize task dependencies and works with our API. If you'd like more information on this integration, please let us know.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the customer's request for task dependencies by acknowledging it as a feature request and suggesting a relevant third-party Gantt integration that can help visualize dependencies. It provides actionable next steps by offering to share more information about the integration, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-022",
+        "composite": 0.8
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-023",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "Thank you for bringing this to our attention. It seems there is an issue with saving dropdown options in custom fields. While we don't have a specific precedent for this exact issue, we will investigate it further. In the meantime, please ensure your browser is up to date and try clearing your cache as a preliminary step. We appreciate your patience and will update you as soon as we have more information.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue with dropdown options not saving, which is relevant, but it lacks specific actionable steps beyond general troubleshooting advice. The tone is professional and empathetic, but the response could be more concise.",
+        "ticket_id": "EVAL-023",
+        "composite": 0.55
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-024",
+      "expected_category": "account",
+      "predicted_category": "account",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "To transfer the workspace owner role, we'll need a written request from a company officer. I'll send you the necessary form to complete this process. Additionally, we'll verify that your email domain matches the account domain. Once the transfer is complete, your account will be deactivated, and as a security measure, all API keys will be regenerated. Please let us know if you need any further assistance.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request to transfer ownership of the workspace, providing clear steps based on the knowledge base. It is actionable, outlining the necessary steps and confirming the process, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-024",
+        "composite": 1.0
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-025",
+      "expected_category": "account",
+      "predicted_category": "billing",
+      "category_score": 0.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out about your billing concerns. Currently, our billing system charges based on the number of seats allocated, not active usage. I understand your concern about paying for unused seats, and while we don't have a feature to automatically adjust billing for inactive users, I can assist you with deactivating accounts if needed. Please let me know how you'd like to proceed, and I'll be happy to help.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response accurately addresses the customer's concern about billing for inactive users and explains the current billing system without fabricating details. It also provides actionable next steps for deactivating accounts, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-025",
+        "composite": 0.8
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-026",
+      "expected_category": "account",
+      "predicted_category": "account",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out with your questions about data retention and export options. If you decide to cancel your Relay account, your data will be retained for a period to allow for reactivation without loss. We recommend exporting your data before cancellation as a precaution. While we don't have specific details on reactivation policies, you can typically reactivate your account without losing data during the retention period. Please let us know if you need assistance with exporting your data or have any further questions.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response effectively addresses the customer's questions about data retention and export options, aligning well with the knowledge base precedent regarding data retention after cancellation. It provides actionable advice to export data before cancellation and reassures the customer about reactivation, maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-026",
+        "composite": 0.8
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-027",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "critical",
+      "predicted_priority": "high",
+      "priority_score": 0.0,
+      "response": "I'm sorry to hear that your files are disappearing from tasks. This is certainly not the experience we want for you. While we don't have a specific precedent for this exact issue, it seems similar to past file upload issues we've encountered. We're prioritizing this to investigate why your attachments are vanishing and will work to resolve it as quickly as possible. Thank you for your patience as we look into this.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 2,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue and expresses empathy, but it lacks specific actionable steps or a clear next step for the customer. While it does not fabricate information, it does not directly address the specific problem of files disappearing, which affects the relevance score.",
+        "ticket_id": "EVAL-027",
+        "composite": 0.525
+      },
+      "flags": [
+        "ungrounded_terms",
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-028",
+      "expected_category": "security",
+      "predicted_category": "security",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "Thank you for bringing this to our attention. It's good that you've already changed your password. We take security very seriously and will help you investigate this unauthorized access. Please ensure that you have enabled two-factor authentication for added security. We will review the access logs and get back to you with more information. In the meantime, if you notice any suspicious activity, please let us know immediately.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it acknowledges the unauthorized access and the customer's actions, while also suggesting enabling two-factor authentication, which is a common security measure. It provides actionable next steps by stating that the team will review access logs and encourages the customer to report any suspicious activity, all while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-028",
+        "composite": 0.8
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-029",
+      "expected_category": "performance",
+      "predicted_category": "performance",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "It seems you're experiencing unexpected rate limiting on the /v2/analytics endpoint. This issue may be related to a temporary change in rate limits, similar to a past incident during a backend migration. We recommend reviewing your request patterns to ensure they align with the current rate limit for your plan, which is 100 requests per minute. Meanwhile, I will escalate this to our technical team to investigate any backend changes that might have affected your access. We appreciate your patience and will update you as soon as we have more information.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response is relevant as it addresses the rate limiting issue on the /v2/analytics endpoint and suggests reviewing request patterns, which is supported by the knowledge base. It also provides actionable steps by escalating the issue to the technical team and promising an update, while maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-029",
+        "composite": 0.8
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-030",
+      "expected_category": "bug",
+      "predicted_category": "performance",
+      "category_score": 0.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear about the intermittent issues with the global search feature. This behavior can sometimes occur if the search index for your workspace needs rebalancing. We will initiate a search index rebuild for your account, which should help stabilize the search results. In the meantime, using search filters might improve the consistency of your results. Thank you for your patience as we work to resolve this.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue with the global search feature by suggesting a search index rebuild, which is supported by the knowledge base. It also provides actionable steps and maintains a professional and empathetic tone.",
+        "ticket_id": "EVAL-030",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-031",
+      "expected_category": "onboarding",
+      "predicted_category": "onboarding",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Welcome to Relay! To help you get started with setting up your workspace, I recommend using our Admin Onboarding Checklist (KB-1001). This guide will walk you through configuring your workspace settings, setting up permission groups, and creating project templates. You can start by inviting a pilot group of 5-10 users to test the setup before a full rollout. Additionally, we offer a free onboarding call with our Customer Success team to ensure a smooth start. Let us know if you'd like to schedule a call or if you have any other questions!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request for help with workspace setup by providing a relevant onboarding checklist and clear steps to follow. It also maintains a professional and welcoming tone while offering actionable next steps and the option for further assistance.",
+        "ticket_id": "EVAL-031",
+        "composite": 1.0
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-032",
+      "expected_category": "billing",
+      "predicted_category": "billing",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out with your question about adding external contractors. Currently, the 'guest' option does count towards your seat limit, and there isn't a separate guest pricing model available at this time. We understand the importance of managing costs while collaborating with external partners, and I will pass your feedback to our product team for consideration. If you have any further questions or need assistance with managing your team settings, please let us know.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response accurately addresses the customer's inquiry about the guest option and its impact on seat limits, which is relevant to the ticket. It provides a clear answer regarding the lack of separate guest pricing, but it could have included more actionable next steps for managing team settings.",
+        "ticket_id": "EVAL-032",
+        "composite": 0.85
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-033",
+      "expected_category": "bug",
+      "predicted_category": "integration",
+      "category_score": 0.5,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out about the issue with your workflow rule not triggering for subtasks. While our knowledge base doesn't specifically cover subtasks in this context, it seems similar to past issues where webhook configurations needed adjustments. Please check if your webhook subscription is active and consider using our authenticated webhook option to avoid expiration issues. If the problem persists, we can further investigate to ensure your automation rules work as expected.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue and suggests checking the webhook subscription, which is actionable. However, it draws a parallel to webhook issues without directly addressing the subtasks, which are not covered in the knowledge base, leading to a moderate relevance score.",
+        "ticket_id": "EVAL-033",
+        "composite": 0.675
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-034",
+      "expected_category": "feature_request",
+      "predicted_category": "feature_request",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for your feedback on the need for a calendar view in our project management tool. We understand how this feature could enhance your team's workflow. While we don't currently have a calendar view, I've logged this as a feature request for our product team to consider. In the meantime, I recommend continuing with your current method of exporting to Google Calendar. We'll keep you updated on any developments regarding this feature.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 3,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's request for a calendar view and logs it as a feature request, which is relevant, but it lacks specific actionable steps beyond suggesting to continue using Google Calendar. The tone is professional and empathetic, making it appropriate for a first response.",
+        "ticket_id": "EVAL-034",
+        "composite": 0.6
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-035",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "low",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out and welcome to Relay! To help you get started with connecting to your Snowflake data warehouse, I recommend checking out our API documentation at docs.relay.io/api. Specifically, you might find our Authentication guide and the Getting Started with the API tutorial (KB-1050) helpful. Since you're new to our platform, joining our developer Slack community could also be beneficial for real-time support and tips. If you have any specific questions as you go through the setup, feel free to ask!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response effectively addresses the customer's issue by directing them to the relevant API documentation and resources without fabricating any information. It provides actionable next steps and maintains a professional and welcoming tone.",
+        "ticket_id": "EVAL-035",
+        "composite": 0.925
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-036",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "critical",
+      "predicted_priority": "high",
+      "priority_score": 0.0,
+      "response": "I'm sorry to hear about the issues you're experiencing. Let's address the most urgent one first: the Jira integration. Please ensure that the Relay Jira plugin is installed from the Atlassian Marketplace and that your project and field mappings are correctly configured. If everything seems in order, we might need to delve deeper into the sync rules. I'll escalate this to our integration team for a closer look. Regarding the admin panel access, please verify the roles and permissions in the Admin > Reports > User Access Report. For the project timeline view, we are aware of sorting issues and are working on a fix. Thank you for your patience as we resolve these matters.",
+      "quality": {
+        "relevance": 4,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response effectively addresses the urgent Jira integration issue with actionable steps based on the knowledge base, while also acknowledging the other issues raised. The tone is professional and empathetic, and the response is concise, making it suitable for a first reply.",
+        "ticket_id": "EVAL-036",
+        "composite": 0.8
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-037",
+      "expected_category": "account",
+      "predicted_category": "account",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "To deactivate the accounts of former employees and reassign their tasks, you can use the bulk deactivation feature in Relay. Navigate to Settings > Team > Bulk Deactivate, where you can upload a CSV file with the users you wish to deactivate. This process will ensure their accounts are deactivated without losing any project data. If you need further assistance with the CSV format or the deactivation process, please let us know.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request for bulk deactivation of former employee accounts and reassures them about preserving project data, using relevant and accurate information. It also provides clear instructions and offers further assistance, making it actionable and maintaining a professional tone.",
+        "ticket_id": "EVAL-037",
+        "composite": 1.0
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-038",
+      "expected_category": "account",
+      "predicted_category": "account",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "You can view your storage usage by navigating to the Admin section of your Enterprise workspace. From there, go to Analytics and select Account Usage to see a detailed breakdown of your current storage and other usage statistics. If you have any further questions, feel free to reach out!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's question about finding storage usage by providing clear navigation steps to the Admin section and Account Usage. It is actionable, as it guides the customer on what to do next, and maintains a professional and empathetic tone.",
+        "ticket_id": "EVAL-038",
+        "composite": 1.0
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-039",
+      "expected_category": "integration",
+      "predicted_category": "integration",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "medium",
+      "priority_score": 0.0,
+      "response": "Thank you for reaching out about the GitHub integration issue. It seems like the authentication token has expired, which is preventing the sync from completing. While we don't have specific documentation for GitHub, similar issues with other integrations have been resolved by updating the authentication credentials. Please try regenerating the token and updating it in the integration settings. If the issue persists, let us know and we'll assist further.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response addresses the authentication issue mentioned in the ticket, but it lacks specific knowledge-base support for GitHub, leading to a moderate relevance score. It provides actionable advice to regenerate the token, which is concrete and helpful, and maintains a professional and empathetic tone throughout.",
+        "ticket_id": "EVAL-039",
+        "composite": 0.675
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-040",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "medium",
+      "priority_score": 0.0,
+      "response": "Thank you for bringing this to our attention. It seems that the issue with low-resolution charts in exported PDFs might be related to our PDF rendering service. While we don't have a specific resolution for this exact scenario, similar issues have been resolved by addressing rendering service dependencies. We will investigate this further to ensure your reports meet professional standards. In the meantime, please let us know if there are any specific details or additional information that might help us address this more quickly.",
+      "quality": {
+        "relevance": 3,
+        "actionability": 2,
+        "tone": 4,
+        "wrong_issue": false,
+        "rationale": "The response acknowledges the customer's issue but does not provide a specific resolution or workaround, which affects actionability. It does reference a related issue with the PDF rendering service, but it lacks concrete steps for the customer to take, leading to a moderate score for relevance and actionability.",
+        "ticket_id": "EVAL-040",
+        "composite": 0.475
+      },
+      "flags": [
+        "ungrounded_terms"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-041",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "It seems like you might be encountering a known issue where the Blueprint process fails to apply default channels and permission groups. This was previously identified as a bug related to channel creation permissions, which was resolved in version 3.15.0. Please ensure your system is updated to this version. If the issue persists, let us know so we can investigate further. Thank you for your patience.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue with Blueprints by referencing a known bug related to channel creation permissions, which is supported by the knowledge base. It also provides actionable advice to ensure the system is updated and invites the customer to reach out if the problem continues, maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-041",
+        "composite": 0.925
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-042",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "It seems like the Pulse Check report is showing stale data due to a caching issue. Previously, the cache TTL was mistakenly set to 14 days instead of 7 days. We will reset the TTL to 7 days and manually invalidate your cached report to ensure fresh data is pulled for next week's report. We apologize for the inconvenience and appreciate your patience as we address this. If you have any further questions, please let us know.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue with stale data in the Pulse Check report by referencing the caching problem and providing a clear plan of action to reset the TTL and invalidate the cached report. The tone is professional and empathetic, acknowledging the inconvenience while offering a concrete next step.",
+        "ticket_id": "EVAL-042",
+        "composite": 1.0
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-043",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "high",
+      "predicted_priority": "high",
+      "priority_score": 1.0,
+      "response": "I'm sorry to hear about the issues you're experiencing with Smart Routing. This seems similar to a previous case where the model used for routing was retrained with incorrect data, leading to misassignments. We resolved it by rolling back to a previous model version and implementing a confidence threshold for assignments. I'll escalate this to our technical team to investigate and apply a similar solution if applicable. Thank you for your patience.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue with Smart Routing misassigning tasks by referencing a similar past case and the resolution applied. It provides a clear next step by stating that the issue will be escalated to the technical team, which adds a level of actionability.",
+        "ticket_id": "EVAL-043",
+        "composite": 0.925
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-044",
+      "expected_category": "bug",
+      "predicted_category": "bug",
+      "category_score": 1.0,
+      "expected_priority": "medium",
+      "predicted_priority": "medium",
+      "priority_score": 1.0,
+      "response": "It seems like you're encountering an edge case with the Cascade permissions feature. If a sub-space was created before Cascade was enabled, it won't automatically inherit the new role changes. To resolve this, please disable Cascade, re-enable it, and then click 'Apply to existing sub-spaces' in the confirmation dialog. This should sync the permissions retroactively. If you continue to experience issues, feel free to reach out for further assistance.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's issue with Cascade permissions by explaining the edge case and providing a clear, actionable workaround that is supported by the knowledge base. The tone is professional and empathetic, making it an excellent initial response.",
+        "ticket_id": "EVAL-044",
+        "composite": 1.0
+      },
+      "flags": [
+        "ambiguous_category"
+      ]
+    },
+    {
+      "ticket_id": "EVAL-045",
+      "expected_category": "onboarding",
+      "predicted_category": "onboarding",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Smart Routing is a feature designed to automate task assignment using AI, but it's only available on our Growth and Enterprise plans. Since you're on the Starter plan, I recommend using workflow automation rules for basic auto-assignment based on tags or labels. You can find more details in our automation guide (KB-1030). If you're interested in upgrading to access Smart Routing, please let us know!",
+      "quality": {
+        "relevance": 5,
+        "actionability": 4,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response accurately addresses the customer's inquiry about Smart Routing, clarifying its availability only on higher plans and providing a relevant alternative for the Starter plan. It also includes a specific next step by recommending the automation guide and offers assistance for upgrading, maintaining a professional and empathetic tone.",
+        "ticket_id": "EVAL-045",
+        "composite": 0.925
+      },
+      "flags": []
+    },
+    {
+      "ticket_id": "EVAL-046",
+      "expected_category": "feature_request",
+      "predicted_category": "feature_request",
+      "category_score": 1.0,
+      "expected_priority": "low",
+      "predicted_priority": "low",
+      "priority_score": 1.0,
+      "response": "Thank you for reaching out about customizing the Pulse Check metrics. Currently, Pulse Check supports only the default metric set, but custom metrics like crop yield tracking and supplier SLA compliance are on our roadmap (FR-3001). In the meantime, you can create a custom report with these additional KPIs and schedule it to run alongside Pulse Check. I've also added you to the Pulse Check customization beta list for future updates.",
+      "quality": {
+        "relevance": 5,
+        "actionability": 5,
+        "tone": 5,
+        "wrong_issue": false,
+        "rationale": "The response directly addresses the customer's request for customizing Pulse Check metrics by confirming that only default metrics are currently supported and providing a concrete workaround to create a custom report. The tone is professional and empathetic, and the response is concise while also informing the customer about being added to the beta list.",
+        "ticket_id": "EVAL-046",
+        "composite": 1.0
+      },
+      "flags": []
+    }
+  ]
+}
